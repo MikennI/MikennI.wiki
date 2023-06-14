@@ -29,3 +29,5 @@ EBS Instance store is a short term ephemeral drive that is used for things such 
 ### Elastic File Storage (EFS)
 
 EFS is a set it and forget it storage system in which files can be accessed across multiple AZ's and instances. The advantage of this is that it is much quicker to set up and run, only downside is that it costs more money.
+
+EFS-IA (which is a part of EFS) is basically a tool that holds inactive files that were originally in EFS. For example if a file is not accessed for 30 days, it is sent to EFS-IA which is a place where files can be stored for cheaper.
