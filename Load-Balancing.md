@@ -5,3 +5,5 @@ The 3 kinds of load balancers are
 * Application Load Balancer - used for standard applications. HTTP, HTTPS, Websocket.
 * Network Load Balancer- for high performance load applications that receive millions of requests. TCP, TLS, UDP.
 * Gateway Load Balancer - used more for analyzing incoming data, security oriented. 
+
+**Health checks for load balancing are only supported under for TCP, HTTP, and HTTPS protocols.**
