@@ -46,5 +46,39 @@ Finally I copied the arn for the step function for the next step...
 
 ### Step 4
 
+In this step I created the front end API for this serverless application. The front end loads from an S3 bucket, uses API Gateway for the API endpoint, and uses Lambda for the back end operations. The most important thing is copying the invoke url supplied by the API Gateway. For the sake of simplicity I will not chronicle the steps here as this took a long time!
+
+### Step 5
+
+In this stage I created and S3 bucket that will load the front end of the Pet Cuddle-O-Tron. 
+
+Firstly I created an S3 bucket with the "block public access" option unticked. Afterwards I edited the properties of this bucket to allow static website hosting and supplied the corresponding index and error.html documents.
+
+I also went in and edited the permissions of the bucket with the following code:
+
+![image](https://github.com/MikennI/MikennI/assets/136499741/c09740c9-f1d7-4565-99ae-612eef23c40a)
+
+After replacing the placeholder with the S3 arn I saved the changes.
+
+I downloaded a supplemental zip that has the frontend files for the application. I edited the serverless.js file and replaced a line of code with the invoke URL supplied by the API gateway. This would ensure that the S3 bucket could communicate the with API Gateway.
+
+![image](https://github.com/MikennI/MikennI/assets/136499741/a4b01ac8-fcb1-4d2e-8f09-07c31d69432a)
+(invoke url highlighted)
+
+After uploading the files, I could now access the serverless application!
+
+Now to open the application...
+
+![image](https://github.com/MikennI/MikennI/assets/136499741/1d2f35ef-bb6e-4a01-909d-22bcebb804d6)
+
+After all the fields are filled out, the "Email Minion" button executes the java script inside my browser which will send API gateway a command that indicates which button is clicked and what is filled in each box.
+
+After filling out some test commands, I consulted my step machine and it looks like everything worked :)
+
+![image](https://github.com/MikennI/MikennI/assets/136499741/59f5f512-fc34-4960-a744-1c1bd45f23a9)
+
+
+
+
 
 
