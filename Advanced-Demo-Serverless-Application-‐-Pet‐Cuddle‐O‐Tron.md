@@ -30,5 +30,12 @@ After replacing the placeholder in the code (FROM_EMAIL_ADDRESS), I deployed the
 
 ### Step 3
 
+In this step I created a Step Function - what this allows the app to do is connect with the lambda function I created earlier to send an email using Amazon SES. 
 
+I first used the provided cloud formation stack to create a state machine role using IAM. These roles would allow the state machine to interact with cloud watch logs as well as access lambda and sns.
 
+Afterwards I went to the Step Functions console and defined a workflow using the following code:
+
+![image](https://github.com/MikennI/MikennI/assets/136499741/1d04fd52-f4c1-4a4e-be19-522217ab2cbf)
+
+What this code does is start at the "wait" state
