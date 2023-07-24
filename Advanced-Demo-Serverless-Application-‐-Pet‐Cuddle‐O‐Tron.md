@@ -1,6 +1,6 @@
 ### Advanced Demo Serverless Application - Pet-Cuddle-O-Tron
 
-This wiki will be chronicling the steps I took to build my first server less app entitled "Pet CuddleOTron". Through the use of Adrian Cantrill's SSA courses, I was able to use Amazon SES, SNS, API Gateway's, Lambda functions and more to achieve this.
+This wiki will be chronicling the steps I took to build my first server less app entitled "Pet Cuddle-O-Tron". Through the use of Adrian Cantrill's SSA courses, I was able to use Amazon SES, SNS, API Gateway's, Lambda functions and more to achieve this.
 
 The final architecture will look like this:
 
@@ -24,7 +24,7 @@ What this code does is:
 
 * import libraries used for its execution
 * connects to SES with the "boto3" client
-* sends an email that's passed to it through the state machine 
+* sends an email that's passed to it through the step function
 
 After replacing the placeholder in the code (FROM_EMAIL_ADDRESS), I deployed the function and noted the ARN for the next section...
 
@@ -32,10 +32,19 @@ After replacing the placeholder in the code (FROM_EMAIL_ADDRESS), I deployed the
 
 In this step I created a Step Function - what this allows the app to do is connect with the lambda function I created earlier to send an email using Amazon SES. 
 
-I first used the provided cloud formation stack to create a state machine role using IAM. These roles would allow the state machine to interact with cloud watch logs as well as access lambda and sns.
+I first used the provided cloud formation stack to create a step function role using IAM. These roles would allow the step function to interact with cloud watch logs as well as access lambda and sns.
 
 Afterwards I went to the Step Functions console and defined a workflow using the following code:
 
 ![image](https://github.com/MikennI/MikennI/assets/136499741/1d04fd52-f4c1-4a4e-be19-522217ab2cbf)
 
-What this code does is start at the "wait" state
+This code starts at the "wait" state - when the number of seconds expires, then it goes on to the next state. In the email state, the task is completed then it moves to the next state. Essentially it invokes the lambda function with a specific ARN. Afterwards it provides a payload which is the input for the step function. The final state, "Next State" is just a completion of the step function.
+
+After replacing "EMAIL_LAMBDA_ARN" with the ARN from the last step, afterwards I assigned the corresponding IAM permission role, changed the log level to ALL, and created my step function. 
+
+Finally I copied the arn for the step function for the next step...
+
+### Step 4
+
+
+
